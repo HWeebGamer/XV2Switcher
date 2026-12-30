@@ -1,2 +1,75 @@
-# XV2Switcher
-Windows profile switcher for Dragon Ball Xenoverse 2. Official XV2 Switcher downloads and release notes.
+# XV2 Switcher
+
+A portable Windows desktop app for switching a Steam installation of Dragon Ball Xenoverse 2 between two game folders at the same Steam path. It requires Windows 10 or 11 with .NET Framework 4.8 and write access to the game folder and its parent. The app runs locally. It contains no game files or mods.
+
+## Downloads and updates
+
+- [Portable ZIP](https://github.com/HWeebGamer/XV2Switcher/releases/latest/download/XV2Switcher.zip) for a new installation. Extract it into a writable folder outside the game and run XV2Switcher.exe.
+- [Standalone updater](https://github.com/HWeebGamer/XV2Switcher/releases/latest/download/XV2Updater.exe) for older copies. Close the switcher, put the updater beside your existing XV2Switcher.exe and run it. Alternatively, choose Browse and select the existing EXE. Check the displayed location before continuing. The updater works offline and includes the version it was released with. If no existing app is selected, it offers a new installation in %LOCALAPPDATA%\XV2Switcher\App.
+- [Release history](https://github.com/HWeebGamer/XV2Switcher/releases) for version notes and detached signatures. Only download software from this repository. The project uses its own update signatures. Windows may show an unknown publisher because these are not Windows Authenticode signatures.
+
+Version 1.0.0 and later check GitHub for stable releases on startup. The Updates button shows when a newer release is available. Choose Install and restart to download and verify the updater against the public key embedded in the app. The updater replaces only XV2Switcher.exe, keeps the previous version beside it as a .bak file, and reopens the switcher. To revert manually, close the app, preserve the current EXE elsewhere and rename the backup to XV2Switcher.exe.
+
+To check manually or turn off startup checks, click Updates. The startup request contacts GitHub for the latest release. No game path, files or saves are sent. Offline use is supported. Update preferences and downloaded updaters live under %LOCALAPPDATA%\XV2Switcher.
+
+The verification cache is stored in profiles.json inside the sibling .XV2Switcher folder. Keep that folder in place. Closing, reopening or updating the app preserves the cache. Changes to the game, drive, or cache format can require another full check.
+
+## Use it
+
+1. Place XV2Switcher.exe outside the game and profile folders. Run it from any location. It searches Steam libraries automatically. To select a different installation, choose Change and open its START.exe. You can also pass the game folder as the first argument.
+2. For Steam build 25345532, choose Scan installation. Review the report, then choose Import and restore for an existing modded game or Create profiles for a clean game. Scanning makes no changes. Other builds require a known clean installation for initial setup.
+3. Close the game and mod tools. Wait for Steam downloads and verification to finish. If Eternity Tools shows Parked, it is already installed. Otherwise, follow the setup steps below.
+4. Choose Switch to Modded. Use Open XV2INS to manage mods or Install .x2m to send one package to XV2 Mods Installer. Complete the prompts in XV2INS and check its mod list. Closing the installer returns control to the switcher. Use Open game folder for loose files. Play offline.
+5. Close the game and mod tools. Choose Switch to Unmodded. The switcher checks the clean inventory, restores it and checks again. Added files, data\InstallData, generated menus, logs, loaders and changed executables stay in Modded. Switch back to resume using them.
+
+Save data and Steam Cloud are shared. Back up your saves before modding. The switcher does not launch the game, alter anti-cheat settings or certify online compatibility.
+
+## Starting with an already modded game
+
+Close Xenoverse 2 and mod tools and wait for Steam downloads to finish before scanning. The app includes a reference inventory for Steam build 25345532. It contains six relative directories and the relative paths, sizes and SHA-256 hashes of 65 original files. It contains no game binaries, saves, account identifiers or personal paths. An installation outside Steam needs an exact executable match to enable the reference scan.
+
+- **Extra files only.** Import and restore keeps your current game tree as Modded. The switcher builds Unmodded from verified originals and activates it. Entire extra folders such as data and XV2PATCHER are kept together, so the report counts each of those folders as one item. This preserves the installer records under data\InstallData.
+- **Changed or missing originals.** The scan checks nearby backup files by size and hash. Use Find originals in a backup to select a second copy or a partial backup with the same relative folder layout. Only matching files are used. A modified CPK needs its own clean replacement even in compact mode.
+- **No matching backup.** For a matching Steam installation, Prepare repair parks the existing setup and activates a temporary folder containing the verified originals. Do not play yet. In Steam, open the game's Properties, select Installed Files and choose Verify integrity of game files. Wait for Steam to finish, then choose Check repaired files in the switcher. The switcher checks every original and rejects extra files before showing Unmodded. [Steam verification guide](https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB/)
+- **Stopping a repair.** Before starting Steam verification, Return to Modded brings your previous files back. Resume repair returns to the incomplete folder. Never run Steam verification on the active Modded folder. If Steam changes the build, stop and preserve both folders. A different build requires a new clean reference. Shared archives can be affected by Steam updates.
+
+Keep a separate backup of valuable mods and saves. Import preserves game-folder files, including unknown extras. It does not migrate external mod managers or their settings. Set up the switcher's isolated XV2INS separately if needed. The reference is a snapshot of one installation, not a universal Steam file database.
+
+## Eternity Tools
+
+The patcher and installer are independent community releases. The portable ZIP contains neither. Use [Eternity’s download page](https://www.videogamemods.com/the-citadel/dragon-ball-xenoverse-2/mods/eternity). Read the release changelog for the matching patcher. The following pairings are supported by this switcher.
+
+| In-game version | Patcher | XV2 Mods Installer |
+| --- | --- | --- |
+| 1.27.00 | xv2patcher_4.8.rar | XV2INS.rar 4.81 |
+| 1.26.00 or 1.26.01 | xv2patcher_4.7.rar | XV2INS.rar 4.81 |
+
+Windows file properties can show a stale version. The app reads the game’s displayed version string in the Modded copy of DBXV2.exe. An unknown version disables tool setup. A newer release with different file hashes needs an updated package list.
+
+Choose Set up tools and select the patcher archive, then the installer archive. Automatic RAR import requires 7-Zip in Program Files. Alternatively, extract each separately and choose XV2PATCHER\xv2patcher.ini followed by xv2ins.exe. Keep each extracted folder intact. The switcher checks SHA-256 against the downloaded releases, imports the default bin\xinput1_3.dll and XV2PATCHER tree into Modded, and sets offline_mode to true in new configurations. It skips the alternate loader, scripts and optional editors. Existing files with conflicting content stop import, and existing patcher settings are preserved.
+
+The app keeps xv2ins.exe and its changelog in the sibling profile folder under Eternity\Installer. Open it through the switcher. Only the child process gets a private APPDATA folder at Eternity\Settings. This keeps its game directory separate from other XV2INS installations. Running the installer directly or through a Windows .x2m file association may use a different profile. If prompted, select bin\DBXV2.exe in the active Steam game folder. Initial setup can take a minute to generate files.
+
+XV2INS handles the package, installation prompts and uninstall list. The switcher checks the original files and prevents switching while the installer runs. See [the installer source](https://github.com/eterniti/xv2ins/blob/master/mainwindow.cpp) for its file argument handling. A successful installer exit alone does not confirm a mod was installed.
+
+## Storage and verification
+
+The inactive files and profiles.json live beside the game in a folder ending in .XV2Switcher. Keep this folder with the installation. Never install mods into it directly. A manually selected path is remembered in %LOCALAPPDATA%\XV2Switcher\game.txt.
+
+- Compact mode shares verified, unchanged original .cpk files directly inside cpk. New archives belong to the profile that adds them. An already modified archive stays private during import. To patch a shared original after setup, use full mode instead.
+- Full mode needs free space for another installation. It keeps an independent copy of every file and can take several minutes to verify.
+- **Quick checks** are the default for both profiles on fixed NTFS drives. The app compares all expected file and directory names and sizes. For files of at least 1 MiB it reuses a successful SHA-256 check only when the volume, file ID, length, creation time, write time and NTFS change time still match. New, changed and smaller files are hashed. Missing files, unexpected entries or hash mismatches stop the switch. The first check of an older profile can take several minutes while it builds the cache.
+- **Full check on return** reads and hashes every original before switching back to Unmodded. The checkbox is remembered for your Windows user. The app uses full checks when the drive cannot provide reliable cache information. **Verify clean files** always hashes every original, including shared archives, even while Modded is active.
+- Quick checks depend on file metadata and cannot detect silent corruption that leaves that metadata unchanged. Use a full check whenever you need independent byte-level verification. Initial reference scans and Steam repair checks always read the original data.
+- If a shared archive changed, the switcher stops. Save the modified archive separately and restore the original of the same build. Compact storage has no second copy of that archive.
+- A switch records the planned moves before it starts. If it fails, the app attempts to undo them. After an interruption, close the game and tools, stop Steam activity and choose Recover profile. Keep both folders and the manifest intact until recovery finishes.
+
+## Updates and troubleshooting
+
+Update the game with Unmodded active. After a Steam build change, preserve the existing .XV2Switcher folder by renaming it with a dated suffix while the app is closed. Check the game for leftover files, verify it with Steam, then create new profiles. Reinstall compatible mods in the new Modded profile. Keep the old folder until you have everything you need.
+
+If Steam updated Modded, back up both directories before making changes. Start again with a known clean install. Steam verification may leave extra mod files behind. Do not mix executables from one build with archives from another.
+
+If an unexpected file appears in Unmodded, preserve it outside the game directory before rechecking. Restore any missing or changed originals. The switcher refuses to overwrite conflicting files. A failed initial setup may leave a separate .setup- folder containing partial copies. Check it before removing it.
+
+To stop using the switcher, switch to Unmodded and verify it. Close the app and archive the sibling profile folder to retain your mods. No background service is installed.
