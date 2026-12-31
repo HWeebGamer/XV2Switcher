@@ -24,6 +24,22 @@ The verification cache is stored in profiles.json inside the sibling .XV2Switche
 
 Save data and Steam Cloud are shared. Back up your saves before modding. The switcher does not launch the game, alter anti-cheat settings or certify online compatibility.
 
+## Protect your saves
+
+Close Xenoverse 2 and any save editors. Wait for Steam Cloud to finish syncing. Open **Saves**, check your Steam account ID and select **Back up now**. Multiple accounts have separate histories. **Back up changed saves before switching profiles** is optional for each account. It skips unchanged saves and stops the switch if a required backup fails. Make a manual backup before installing mods or changing game builds, even if automatic backups are enabled.
+
+The switcher copies DBXV2.sav and collabo.DAT where present in the Windows SaveGames account folder and supported Steam userdata locations under 323470 and 454650. It keeps each copy separately with its original bytes, account folder ID and last-write time. The profile label indicates which profile was active when the backup was made. Profiles still share one set of saves. The app does not edit embedded IDs or change Steam settings, login files or Cloud metadata.
+
+Choose **Open backup folder** to copy your history to a separate drive. Backups stay in %LOCALAPPDATA%\XV2Switcher\SaveBackups under your numeric account ID until you remove them. Keep their filenames and account folders unchanged. These files contain personal game data. Keep them private and use only your own trusted backups.
+
+### Restore
+
+1. Close the game and save editors. Wait for sync to finish, disable Steam Cloud for Xenoverse 2 in Steam's game properties and exit Steam completely. Keep Steam closed throughout the restore.
+2. In **Saves**, choose the original account, pick a backup and select **Review restore**. Check the date, profile and files. If the saved copies differ, each returns to its own location. Confirm only if this is the progress you want.
+3. The app verifies the snapshot, saves a separate **Safety** copy of the current files, then replaces and verifies each file. It refuses a different account, a failed checksum, or a backup that omits an existing save file. Backups of missing or empty files may be useful for recovery but cannot be loaded as a playable save.
+4. If interrupted, keep the game and Steam closed and choose **Recover previous save** in Saves. Keep all backup files in place until recovery completes. To undo a completed restore, review the Safety backup from immediately before it.
+5. Check your progress with the matching game version and mods while Cloud is still off. [Steam Cloud](https://partner.steamgames.com/doc/features/cloud) may sync at launch or exit. If you see a conflict, check which copy you want to keep before syncing. A checksum verifies the copied bytes. It cannot detect every corrupt save or verify compatibility with a particular mod setup.
+
 ## Starting with an already modded game
 
 Close Xenoverse 2 and mod tools and wait for Steam downloads to finish before scanning. The app includes a reference inventory for Steam build 25345532. It contains six relative directories and the relative paths, sizes and SHA-256 hashes of 65 original files. It contains no game binaries, saves, account identifiers or personal paths. An installation outside Steam needs an exact executable match to enable the reference scan.
