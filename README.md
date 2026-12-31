@@ -24,6 +24,17 @@ The verification cache is stored in profiles.json inside the sibling .XV2Switche
 
 Save data and Steam Cloud are shared. Back up your saves before modding. The switcher does not launch the game, alter anti-cheat settings or certify online compatibility.
 
+## Browse mods in Modded
+
+Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded and during setup, repairs and interrupted switches. Opening the browser contacts GameBanana for its [PC Xenoverse 2 listings](https://gamebanana.com/games/6119), selected mod details and previews. Search and category filtering run locally. The star saves a favorite. **My library** also works offline.
+
+1. Check the author’s page for dependencies, conflicts and compatible game versions. **Download to library** copies an eligible GameBanana file into the sibling profile folder. The app checks its size and the checksum supplied by GameBanana. This cannot guarantee safety or compatibility. Downloads are limited to 256 MB.
+2. **The Citadel** and **Nexus Mods** open their websites in your normal browser. Use **Import file** for a trusted local X2M, ZIP, 7z or RAR. RAR and 7z inspection needs a current 7-Zip installation. You can also extract the X2M yourself and import it.
+3. In **My library**, select one X2M and choose **Review install**. Finish Eternity Tools setup if needed. Close the game and save editors and wait for Steam Cloud to finish. After confirmation the browser stages the selected X2M, backs up detected Xenoverse save accounts and opens XV2INS. If no account with saves is detected, review the warning before proceeding. A failed required backup stops the handoff.
+4. Follow the prompts in XV2INS and check the result there. The library lists downloaded packages, including ones you have never installed. Use XV2INS to manage installed X2M mods. The browser never launches downloaded executables or automatically applies loose files.
+
+Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Browser backups apply to the Review install workflow. Make a manual save backup before using the separate Install .x2m button, opening XV2INS directly or installing loose files.
+
 ## Protect your saves
 
 Close Xenoverse 2 and any save editors. Wait for Steam Cloud to finish syncing. Open **Saves**, check your Steam account ID and select **Back up now**. Multiple accounts have separate histories. **Back up changed saves before switching profiles** is optional for each account. It skips unchanged saves and stops the switch if a required backup fails. Make a manual backup before installing mods or changing game builds, even if automatic backups are enabled.
