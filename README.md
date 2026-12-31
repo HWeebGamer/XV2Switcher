@@ -22,7 +22,9 @@ The verification cache is stored in profiles.json inside the sibling .XV2Switche
 4. Choose Switch to Modded. Use Open XV2INS to manage mods or Install .x2m to send one package to XV2 Mods Installer. Complete the prompts in XV2INS and check its mod list. Closing the installer returns control to the switcher. Use Open game folder for loose files. Play offline.
 5. Close the game and mod tools. Choose Switch to Unmodded. The switcher checks the clean inventory, restores it and checks again. Added files, data\InstallData, generated menus, logs, loaders and changed executables stay in Modded. Switch back to resume using them.
 
-Save data and Steam Cloud are shared. Back up your saves before modding. The switcher does not launch the game, alter anti-cheat settings or certify online compatibility.
+Choose **Launch via Steam** in Unmodded to open Steam app 454650. The selected game folder must match its Steam library manifest. In Modded, **Launch Modded** starts bin\DBXV2.exe directly with bin as its working directory. Play Modded offline. Launching does not change profiles. Wait for Steam to finish starting the game and close the game before switching.
+
+Save data and Steam Cloud are shared. Back up your saves before modding. The switcher does not change anti-cheat settings or certify online compatibility.
 
 ## Browse mods in Modded
 
