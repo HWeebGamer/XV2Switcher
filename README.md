@@ -126,6 +126,8 @@ Update the game with Unmodded active. After a Steam build change, preserve the e
 
 If Steam updated Modded, back up both directories before making changes. Start again with a known clean install. Steam verification may leave extra mod files behind. Do not mix executables from one build with archives from another.
 
+An empty bin\TEMPORARY directory can appear after a game session. Version 1.4.1 allows this exact empty directory to appear or disappear. Files and subfolders inside it still go through the usual checks, and links remain blocked. You do not need to remove the empty folder or recreate profiles.
+
 If an unexpected file appears in Unmodded, preserve it outside the game directory before rechecking. Restore any missing or changed originals. The switcher refuses to overwrite conflicting files. A failed initial setup may leave a separate .setup- folder containing partial copies. Check it before removing it.
 
 To stop using the switcher, switch to Unmodded and verify it. Close the app and archive the sibling profile folder to retain your mods. No background service is installed.
