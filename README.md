@@ -26,6 +26,15 @@ Choose **Launch via Steam** in Unmodded to open Steam app 454650. The selected g
 
 Save data and Steam Cloud are shared. Back up your saves before modding. The switcher does not change anti-cheat settings or certify online compatibility.
 
+## Discord and the system tray
+
+Open **Discord** in the top bar. Both settings start off and are saved locally for your Windows account.
+
+- **Show XV2 Switcher activity on Discord** shares the active profile, general activity, elapsed time, switcher artwork and a GitHub download link through the Discord desktop app. Friends may see when you browse mods, use the installer or play Xenoverse 2. The switcher leaves mod names, paths, Steam IDs and saves out of the activity. Reopen Discord settings in the switcher to see the connection status. Discord’s own activity privacy settings control visibility.
+- **Minimize to the system tray while playing** hides the switcher when it detects the game and restores it when the game exits. Double-click its tray icon to show it sooner or right-click to exit. Tray mode works independently of sharing.
+
+Leave the switcher running for activity updates. It reconnects if Discord restarts. Turn sharing off and save settings or close the switcher to clear its activity. Discord can still detect games independently.
+
 ## Browse mods in Modded
 
 Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded and during setup, repairs and interrupted switches. Opening the browser contacts GameBanana for its [PC Xenoverse 2 listings](https://gamebanana.com/games/6119), selected mod details and previews. Search and category filtering run locally. The star saves a favorite. **My library** also works offline.
