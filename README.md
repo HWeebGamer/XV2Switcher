@@ -35,6 +35,19 @@ Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded an
 
 Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Browser backups apply to the Review install workflow. Make a manual save backup before using the separate Install .x2m button, opening XV2INS directly or installing loose files.
 
+### Check library compatibility
+
+Open **Modded → Browse mods → My library → Check compatibility**. The scan reads the entire library, even when a search or category filter is active. Choose **Flagged only** to focus on findings. Select a row to see the archive names, individual X2Ms and the shared ID, character code or file path. The short code in brackets matches the beginning of the library filename. You can select and copy the report text.
+
+- **Possible conflict** flags different packages with a shared mod ID or character code, or overlapping game paths. Different versions or optional variants of one mod can trigger a warning. Compare their instructions and choose the version you want before installing.
+- **Duplicate** identifies identical X2M packages. Keep one copy for installation. Matching file contents alone do not count as a conflict.
+- **Incomplete** indicates missing metadata, an unsupported layout or a read error. RAR and 7z require 7-Zip. Their loose files can be compared by path only. The report marks these matches as unverified.
+- **No overlap found** applies to checked IDs and paths only. This scan compares library packages, including alternatives in a single archive. It does not inventory active mods, determine load order or check runtime behavior, game versions or dependencies.
+
+The scanner compares fixed replacement paths under JUNGLE, character and stage directories, and loose files at the archive root under data, bin and XV2PATCHER. It cannot infer every dynamically assigned destination. It never installs, removes or disables a mod. Run the scan again after changing the library.
+
+GameBanana listing dates and individual file upload dates are shown in UTC. New downloads retain these dates in a small .dates file beside the archive. The library shows the local date added separately. Previous downloads and manually imported packages may have an unknown upload date.
+
 ## Protect your saves
 
 Close Xenoverse 2 and any save editors. Wait for Steam Cloud to finish syncing. Open **Saves**, check your Steam account ID and select **Back up now**. Multiple accounts have separate histories. **Back up changed saves before switching profiles** is optional for each account. It skips unchanged saves and stops the switch if a required backup fails. Make a manual backup before installing mods or changing game builds, even if automatic backups are enabled.
