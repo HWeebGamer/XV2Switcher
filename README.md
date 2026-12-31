@@ -33,7 +33,7 @@ Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded an
 3. In **My library**, select one X2M and choose **Review install**. Finish Eternity Tools setup if needed. Close the game and save editors and wait for Steam Cloud to finish. After confirmation the browser stages the selected X2M, backs up detected Xenoverse save accounts and opens XV2INS. If no account with saves is detected, review the warning before proceeding. A failed required backup stops the handoff.
 4. Follow the prompts in XV2INS and check the result there. The library lists downloaded packages, including ones you have never installed. Use XV2INS to manage installed X2M mods. The browser never launches downloaded executables or automatically applies loose files.
 
-Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Browser backups apply to the Review install workflow. Make a manual save backup before using the separate Install .x2m button, opening XV2INS directly or installing loose files.
+Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Both Review install and the separate Install .x2m button check installed versions and back up detected saves before opening XV2INS. Make a manual backup before opening XV2INS directly or installing loose files.
 
 ### Check library compatibility
 
@@ -42,7 +42,15 @@ Open **Modded → Browse mods → My library → Check compatibility**. The scan
 - **Possible conflict** flags different packages with a shared mod ID or character code, or overlapping game paths. Different versions or optional variants of one mod can trigger a warning. Compare their instructions and choose the version you want before installing.
 - **Duplicate** identifies identical X2M packages. Keep one copy for installation. Matching file contents alone do not count as a conflict.
 - **Incomplete** indicates missing metadata, an unsupported layout or a read error. RAR and 7z require 7-Zip. Their loose files can be compared by path only. The report marks these matches as unverified.
-- **No overlap found** applies to checked IDs and paths only. This scan compares library packages, including alternatives in a single archive. It does not inventory active mods, determine load order or check runtime behavior, game versions or dependencies.
+- **No overlap found** applies to checked IDs and paths only. This scan compares library packages, including alternatives in a single archive. It does not determine load order or check runtime behavior, game versions or dependencies.
+
+### Update installed X2M mods
+
+With Modded active, import or download the package you want to compare. In My library, run Check compatibility. The category menu now includes **Updates only** for packages newer than the XV2INS record and **Older packages** for possible downgrades. Select an item for the individual X2M names and versions. A single archive can contain several variants.
+
+The switcher reads the active game's data\InstallData\*.x2d records. It compares matching internal mod IDs and numeric MOD_VERSION fields, independent of filenames and upload dates. A different ID sharing an installed character code is flagged for review. An unreadable record, a missing record or untracked loose files can make this check incomplete. It cannot establish that every installed file is intact.
+
+Select the desired X2M and choose Review install. Read the version comparison and confirm the update in XV2INS. The switcher checks the package and version result again before launch. Check the installed list afterward. **Never move or delete .x2d records to uninstall a mod.** Use XV2INS to update or uninstall it. Keep the original package and a separate backup of your modded files in case you need to revert. Save backups protect progress but do not restore mod files.
 
 The scanner compares fixed replacement paths under JUNGLE, character and stage directories, and loose files at the archive root under data, bin and XV2PATCHER. It cannot infer every dynamically assigned destination. It never installs, removes or disables a mod. Run the scan again after changing the library.
 
@@ -88,7 +96,15 @@ Windows file properties can show a stale version. The app reads the game’s dis
 
 Choose Set up tools and select the patcher archive, then the installer archive. Automatic RAR import requires 7-Zip in Program Files. Alternatively, extract each separately and choose XV2PATCHER\xv2patcher.ini followed by xv2ins.exe. Keep each extracted folder intact. The switcher checks SHA-256 against the downloaded releases, imports the default bin\xinput1_3.dll and XV2PATCHER tree into Modded, and sets offline_mode to true in new configurations. It skips the alternate loader, scripts and optional editors. Existing files with conflicting content stop import, and existing patcher settings are preserved.
 
-The app keeps xv2ins.exe and its changelog in the sibling profile folder under Eternity\Installer. Open it through the switcher. Only the child process gets a private APPDATA folder at Eternity\Settings. This keeps its game directory separate from other XV2INS installations. Running the installer directly or through a Windows .x2m file association may use a different profile. If prompted, select bin\DBXV2.exe in the active Steam game folder. Initial setup can take a minute to generate files.
+The app keeps xv2ins.exe in the sibling profile folder under Eternity\Installer. Open it through the switcher. Only the child process gets a private APPDATA folder at Eternity\Settings. This keeps its game directory separate from other XV2INS installations. Running the installer directly or through a Windows .x2m file association may use a different profile. If prompted, select bin\DBXV2.exe in the active Steam game folder. Initial setup can take a minute to generate files.
+
+### Repair XV2INS
+
+1. Close the game and XV2INS. Switch to Modded. In Eternity Tools choose **Details**, **Set up tools** or **Repair tools**, then **Check XV2INS**.
+2. Check the managed installer and the saved game path. The app also reports separate copies named xv2ins.exe in the game root, bin, the switcher folder and their standard XV2INS subfolders. Other locations can be checked with **Select installer**. A different checksum means the version is unverified. It does not prove a copy is older.
+3. If the installer asks where the game is, use **Copy EXE path** and paste the path to bin\DBXV2.exe. Choose **Repair game path** if the private settings point to another installation. A malformed settings file may need a fresh configuration.
+4. To replace the managed copy, choose **Select installer** and select XV2INS.rar or the extracted xv2ins.exe. Renamed copies are accepted if the verified 4.81 checksum matches. Review the destination before confirming. A patcher archive and DBXV2.exe cannot serve as installer downloads.
+5. Replaced files are backed up under Eternity\Backups in the sibling profile folder with a .bak suffix. A failed replacement attempts to restore the previous files. Other copies and Windows file associations are left alone. Launch with **Open XV2INS** to use the verified copy. If needed, finish patcher setup separately.
 
 XV2INS handles the package, installation prompts and uninstall list. The switcher checks the original files and prevents switching while the installer runs. See [the installer source](https://github.com/eterniti/xv2ins/blob/master/mainwindow.cpp) for its file argument handling. A successful installer exit alone does not confirm a mod was installed.
 
