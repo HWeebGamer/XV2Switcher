@@ -50,13 +50,19 @@ Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded an
 
 Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Both Review install and the separate Install .x2m button check installed versions and back up detected saves before opening XV2INS. Make a manual backup before opening XV2INS directly or installing loose files.
 
-### Loose character mods
+### Loose mods
 
-Open **Modded → Browse mods → Loose mods**. Choose a ZIP from My library, another ZIP up to 256 MB, or a separate extracted folder. Pick a single variant at a time. A character pack can contain paths such as `data\chara\GBR\GBR_000_Hair.emd` or `GBR\GBR_000_Hair.emd`. The character code must be three characters and match the filename prefix. Extract RAR or 7z files first. Shared databases, executables, patches and ambiguous variants are unsupported.
+**Returning to v2.0.0?** Disable and remove packs that use the new v2.1.0 file types before reverting. Older versions cannot read those entries in the loose mod index.
+
+Open **Modded → Browse mods → Loose mods**. Choose a ZIP from My library, a ZIP up to 2 GB through **Choose ZIP**, or a separate extracted folder. Pick a single variant at a time. A character pack can contain paths such as `data\chara\GBR\GBR_000_Hair.emd` or `GBR\GBR_000_Hair.emd`. The character code must be three characters and match the filename prefix. Extract RAR or 7z files first. Shared databases, executables, patches and ambiguous variants are unsupported.
+
+For maps, music, voices, UI, effects, skills, text and video, keep the original game paths. Examples include `data\stage\TEST\TEST.map`, `data\sound\BGM\CAR_BGM.awb`, `data\ui\iggy\battle.iggy` and `data\vfx\chara\HUM\HUM.eepk`. A category folder such as `stage` or `sound` also works. Loose CAR_BGM.acb and CAR_BGM.awb at ZIP root or inside BGM map to data\sound\BGM. Keep matching audio banks together. These are whole-file replacements. New stages or skills requiring registration, audio conversion and database merging still require the author's tools. Only supported paths and extensions are accepted. A pack can contain up to 1,500 assets, 2 GB per file and 4 GB total. Allow disk space for stored copies, backups and temporary files.
+
+For movesets, select a character folder such as **data\chara\HUM** or a ZIP or folder containing files such as HUM.ean, HUM.cam.ean, HUM.fce.ean, HUM_PLAYER.bac, HUM_PLAYER.bcm, HUM_PLAYER.bdm and HUM.bai. The switcher uses the code in each filename and never converts movesets between characters. A three-character parent folder must match that code. Follow the author’s instructions for packages requiring installer steps.
 
 1. Add a pack to store a disabled copy in the sibling .XV2Switcher\LooseMods folder. Only use trusted packages. Keep the whole folder with your profile backups.
 2. Close the game and XV2INS. Choose **Review enable** and check every destination and any overlapping packs. **Apply changes** disables each conflicting pack in full, restores its non-overlapping files and enables the selected pack. Different filenames can still conflict in game.
-3. **Review disable → Apply changes** restores the previous files and removes assets added by the pack. Switching to Unmodded parks the active packs with Modded. Disable affected packs before using XV2INS or editing those files elsewhere.
+3. **Review disable → Apply changes** restores the original loose files and removes assets added by the pack. Before replacing files, the switcher verifies the backups in **LooseMods** and records paths, hashes and modification times in **LooseMods\Backups**. Each hash identifies a corresponding .asset file in LooseMods. Switching to Unmodded parks the active packs with Modded. Disable affected packs before using XV2INS or editing those files elsewhere.
 4. If a change is interrupted, reopen **Loose mods → Restore files** before launching or switching. If an external change is reported, preserve the changed file separately and restore the expected version before retrying. Removing a disabled pack forgets its listing. Stored assets and backups remain on disk.
 
 ### Library sources and removal
@@ -69,9 +75,9 @@ Use **Source…** to link a GameBanana or Citadel mod URL manually, correct a ma
 
 ### Detect browser downloads
 
-In **The Citadel**, enable **Watch downloads** before downloading. The switcher starts with your Windows Downloads folder. If your browser saves elsewhere, use **Change folder**. The folder choice is saved locally. Monitoring is off by default and stops when you uncheck the box or close the mod browser.
+In **The Citadel**, enable **Watch downloads** before downloading. The switcher starts with your Windows Downloads folder. If your browser saves elsewhere, use **Change folder**. The folder and checkbox setting are saved locally. Monitoring is off by default. Closing the mod browser pauses it. Reopening automatically resumes it if you left it enabled. Files already present when monitoring starts are skipped, including files downloaded while the browser was closed. Uncheck the box to keep it off.
 
-The switcher looks for new X2M, ZIP, 7z and RAR files up to 256 MB directly in the selected folder. It waits for a stable, readable file. Other downloads or files copied into that folder may also appear. Check the filename and source before choosing **Yes, import**. This copies the file into My library and leaves the original in place. **No, skip** leaves it alone. Installation is a separate step. If a download does not appear, use **Import file** after it finishes.
+Wait for **Watching downloads**. The switcher checks every two seconds across all mod browser tabs and retries if the folder becomes unavailable. Existing files are skipped unless they change. The switcher looks for new X2M, ZIP, 7z and RAR files up to 256 MB directly in the selected folder. It waits for a stable, readable file. Other downloads or files copied into that folder may also appear. Check the filename and source before choosing **Yes, import**. This copies the file into My library and leaves the original in place. **No, skip** leaves it alone. Installation is a separate step. For larger ZIPs, use **Loose mods → Add pack → Choose ZIP**.
 
 ### Check library compatibility
 
