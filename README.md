@@ -21,7 +21,7 @@ The verification cache is stored in profiles.json inside the sibling .XV2Switche
 1. Place XV2Switcher.exe outside the game and profile folders. Run it from any location. It searches Steam libraries automatically. To select a different installation, choose Change and open its START.exe. You can also pass the game folder as the first argument.
 2. For Steam build 25345532, choose Scan installation. Review the report, then choose Import and restore for an existing modded game or Create profiles for a clean game. Scanning makes no changes. Other builds require a known clean installation for initial setup.
 3. Close the game and mod tools. Wait for Steam downloads and verification to finish. If Eternity Tools shows Parked, it is already installed. Otherwise, follow the setup steps below.
-4. Choose Switch to Modded. Use Open XV2INS to manage mods or Install .x2m to send one package to XV2 Mods Installer. Complete the prompts in XV2INS and check its mod list. Closing the installer returns control to the switcher. Use Open game folder for loose files. Play offline.
+4. Choose Switch to Modded. Use Open XV2INS to manage mods or Install .x2m to send one or more packages to XV2 Mods Installer. Complete the prompts in XV2INS and check its mod list. Closing the installer returns control to the switcher. Use Open game folder for loose files. Play offline.
 5. Close the game and mod tools. Choose Switch to Unmodded. The switcher checks the clean inventory, restores it and checks again. Added files, data\InstallData, generated menus, logs, loaders and changed executables stay in Modded. Switch back to resume using them.
 
 Choose **Launch via Steam** in Unmodded to open Steam app 454650. The selected game folder must match its Steam library manifest. In Modded, **Launch Modded** starts bin\DBXV2.exe directly with bin as its working directory. Play Modded offline. Launching does not change profiles. Wait for Steam to finish starting the game and close the game before switching.
@@ -50,6 +50,14 @@ Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded an
 
 Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Both Review install and the separate Install .x2m button check installed versions and back up detected saves before opening XV2INS. Make a manual backup before opening XV2INS directly or installing loose files.
 
+### Multi-install X2Ms
+
+In Modded, use **Install .x2m** to select files from disk or **My library → Select X2Ms** to pick packages across the library and its archives. Use the checkboxes, Ctrl, Shift or **Select all**. Open nested archives through the bundle picker first.
+
+Choose **Review** to check duplicate files, alternate versions, installed mods, character codes and mapped file overlaps. Remove duplicate copies or versions of the same mod ID and review again. Check dependencies and use separate batches when installation order matters.
+
+**Install selected** rechecks the selection and creates one verified save backup per detected account for the whole batch. XV2INS opens once. Follow its prompts and close it to see which IDs and versions were recorded. An unchanged version cannot confirm a reinstall. Check XV2INS before retrying any unconfirmed package. Partial installations are possible.
+
 ### Bundled mods
 
 In **My library**, select an archive and choose **Choose bundled mods…**. Select up to 50 components. X2M packages and nested archives are copied to My library for separate review. Open each nested archive to inspect the next level. ZIPs can also contain loose variants in separate folders. Selected loose groups start disabled in **Loose mods**. For loose 7z or RAR components, extract a folder first.
@@ -60,7 +68,7 @@ Check the author's instructions before combining variants. Unsupported files, sc
 
 Open **Modded → Browse mods → Installers**. Use only software you trust. If a package contains an installer, extract the full archive outside the game and switcher storage and keep its companion files together. **Choose EXE** displays the full path, SHA-256 and embedded signer if available. The displayed signer does not establish trust. **Scan with Defender** requests a Microsoft Defender scan of the selected program. It does not scan every companion file or guarantee safety.
 
-1. Close the game and other mod tools. Pause Steam updates. Allow free disk space for a full game copy and changes. **Back up and run** requires confirmation. The switcher backs up detected saves and verifies copies of game files, including shared CPK archives, before launching the selected installer. Identical file contents reuse existing backup data.
+1. Close the game and other mod tools. Pause Steam updates. By default the switcher holds existing CPK archives in the game's cpk folder open read-only until review finishes. Keep the switcher open and avoid Steam updates. Enable **Back up CPK archives too** only if the installer needs to edit those files. That option can require space for a second game copy. **Back up and run** requires confirmation. The switcher backs up detected saves and verifies backups of other files before launching the selected installer. Identical files share backup data. After review, newly created copies of unchanged files are discarded unless needed by installer history.
 2. Choose the displayed Modded game folder in the installer. Wait for all installer windows and background tasks to finish. **Compare files** lists added, modified and removed files. This includes any other edits made during installation. **Keep changes** records the results. If a shared archive or enabled loose pack was changed, restore the changes before continuing.
 3. **Restore files** returns the listed game files to their previous contents and removes tracked additions. Later edits block restoration. Undo overlapping installers newest first. Save progress is restored separately through **Save backups**. If interrupted, reopen **Installers** to complete the comparison or resume restoration before switching.
 
