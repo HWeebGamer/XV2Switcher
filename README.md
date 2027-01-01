@@ -4,11 +4,13 @@ A portable Windows desktop app for switching a Steam installation of Dragon Ball
 
 ## Downloads and updates
 
+**Upgrading from v1.x?** Use the [standalone updater](https://github.com/HWeebGamer/XV2Switcher/releases/latest/download/XV2Updater.exe) once. Older versions expect a separate signature file and may report a missing signed updater. Starting with v2.0.0 the app reads the updater signature from SHA256SUMS.txt.
+
 - [Portable ZIP](https://github.com/HWeebGamer/XV2Switcher/releases/latest/download/XV2Switcher.zip) for a new installation. Extract it into a writable folder outside the game and run XV2Switcher.exe.
 - [Standalone updater](https://github.com/HWeebGamer/XV2Switcher/releases/latest/download/XV2Updater.exe) for older copies. Close the switcher, put the updater beside your existing XV2Switcher.exe and run it. Alternatively, choose Browse and select the existing EXE. Check the displayed location before continuing. The updater works offline and includes the version it was released with. If no existing app is selected, it offers a new installation in %LOCALAPPDATA%\XV2Switcher\App.
-- [Release history](https://github.com/HWeebGamer/XV2Switcher/releases) for version notes and detached signatures. Only download software from this repository. The project uses its own update signatures. Windows may show an unknown publisher because these are not Windows Authenticode signatures.
+- [Release history](https://github.com/HWeebGamer/XV2Switcher/releases) for version notes and SHA-256 checksums. Only download software from this repository. The project uses its own update signatures. Windows may show an unknown publisher because these are not Windows Authenticode signatures.
 
-Version 1.0.1 and later check GitHub for stable releases on startup. The Updates button shows when a newer release is available. Choose Install and restart to download and verify the updater against the public key embedded in the app. The updater replaces only XV2Switcher.exe, keeps the previous version beside it as a .bak file, and reopens the switcher. To revert manually, close the app, preserve the current EXE elsewhere and rename the backup to XV2Switcher.exe.
+Version 2.0.0 and later check GitHub for stable releases on startup. The Updates button shows when a newer release is available. Choose Install and restart to download and verify the updater against the public key embedded in the app. The updater replaces only XV2Switcher.exe, keeps the previous version beside it as a .bak file, and reopens the switcher. To revert manually, close the app, preserve the current EXE elsewhere and rename the backup to XV2Switcher.exe.
 
 To check manually or turn off startup checks, click Updates. The startup request contacts GitHub for the latest release. No game path, files or saves are sent. Offline use is supported. Update preferences and downloaded updaters live under %LOCALAPPDATA%\XV2Switcher.
 
@@ -47,6 +49,23 @@ Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded an
 4. Follow the prompts in XV2INS and check the result there. The library lists downloaded packages, including ones you have never installed. Use XV2INS to manage installed X2M mods. The browser never launches downloaded executables or automatically applies loose files.
 
 Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Both Review install and the separate Install .x2m button check installed versions and back up detected saves before opening XV2INS. Make a manual backup before opening XV2INS directly or installing loose files.
+
+### Loose character mods
+
+Open **Modded → Browse mods → Loose mods**. Choose a ZIP from My library, another ZIP up to 256 MB, or a separate extracted folder. Pick a single variant at a time. A character pack can contain paths such as `data\chara\GBR\GBR_000_Hair.emd` or `GBR\GBR_000_Hair.emd`. The character code must be three characters and match the filename prefix. Extract RAR or 7z files first. Shared databases, executables, patches and ambiguous variants are unsupported.
+
+1. Add a pack to store a disabled copy in the sibling .XV2Switcher\LooseMods folder. Only use trusted packages. Keep the whole folder with your profile backups.
+2. Close the game and XV2INS. Choose **Review enable** and check every destination and any overlapping packs. **Apply changes** disables each conflicting pack in full, restores its non-overlapping files and enables the selected pack. Different filenames can still conflict in game.
+3. **Review disable → Apply changes** restores the previous files and removes assets added by the pack. Switching to Unmodded parks the active packs with Modded. Disable affected packs before using XV2INS or editing those files elsewhere.
+4. If a change is interrupted, reopen **Loose mods → Restore files** before launching or switching. If an external change is reported, preserve the changed file separately and restore the expected version before retrying. Removing a disabled pack forgets its listing. Stored assets and backups remain on disk.
+
+### Library sources and removal
+
+**My library** saves the listing for direct GameBanana downloads. After opening a Citadel mod through the switcher, importing its package can link it by original filename and size. Select **Match sources** to check unlinked packages against the catalogs. Matching compares local files with public listing details. The switcher does not upload your packages. A source match is for display and does not establish safety or compatibility.
+
+Use **Source…** to link a GameBanana or Citadel mod URL manually, correct a match, refresh the listing or unlink it. The arrow beside the favorite star opens the linked page. The library saves source details locally and caches thumbnails after loading them.
+
+**Remove…** offers two choices. **Keep file** hides the package from the library and compatibility checks. Choose **Folder** to locate the stored copy and **Import file** to restore it. **Delete file** permanently deletes the library copy shown in the prompt. Both choices leave installed mods and separate downloads alone.
 
 ### Detect browser downloads
 
