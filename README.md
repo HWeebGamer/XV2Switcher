@@ -37,14 +37,22 @@ Leave the switcher running for activity updates. It reconnects if Discord restar
 
 ## Browse mods in Modded
 
+Use **Appearance** to adjust thumbnail size, rounded corners and animations. Changes apply immediately and are saved for your Windows account. **Reset** restores medium thumbnails, rounded corners and fades. Windows animation settings take priority. The list shows initials or package types when artwork is unavailable. Select older Citadel entries to load their previews.
+
 Select **Switch to Modded → Browse mods**. The button is hidden in Unmodded and during setup, repairs and interrupted switches. Opening the browser contacts GameBanana for its [PC Xenoverse 2 listings](https://gamebanana.com/games/6119), selected mod details and previews. Search and category filtering run locally. The star saves a favorite. **My library** also works offline.
 
 1. Check the author’s page for dependencies, conflicts and compatible game versions. **Download to library** copies an eligible GameBanana file into the sibling profile folder. The app checks its size and the checksum supplied by GameBanana. This cannot guarantee safety or compatibility. Downloads are limited to 256 MB.
-2. **The Citadel** combines the public VideoGameMods sitemap with recent Xenoverse 2 uploads. The switcher caches the link index locally for 24 hours. **Refresh** checks for changes. Search matches words in mod page addresses and available titles. The index may miss new or unlisted mods and titles that differ from their addresses. Select a result to load its title, author, upload date and preview when available. Choose **Recent only** for recent uploads and category filters. **All Citadel mods** opens the site with your current query. **Download on The Citadel** opens the selected author’s page in your default browser. **Nexus Mods** also opens in your browser. After downloading, use **Import file** for a trusted local X2M, ZIP, 7z or RAR. RAR and 7z inspection needs a current 7-Zip installation. You can also extract the X2M yourself and import it.
+2. **The Citadel** combines the public VideoGameMods sitemap with recent Xenoverse 2 uploads. The switcher caches the link index locally for 24 hours. **Refresh** checks for changes. Search matches words in mod page addresses and available titles. The index may miss new or unlisted mods and titles that differ from their addresses. Select a result to load its title, author, upload date and preview when available. Choose **Recent only** for recent uploads and category filters. **Citadel ↗** opens the site with your current query. **Download on The Citadel** opens the selected author’s page in your default browser. **Nexus Mods** also opens in your browser. After downloading, use **Import file** for a trusted local X2M, ZIP, 7z or RAR. RAR and 7z inspection needs a current 7-Zip installation. You can also extract the X2M yourself and import it.
 3. In **My library**, select one X2M and choose **Review install**. Finish Eternity Tools setup if needed. Close the game and save editors and wait for Steam Cloud to finish. After confirmation the browser stages the selected X2M, backs up detected Xenoverse save accounts and opens XV2INS. If no account with saves is detected, review the warning before proceeding. A failed required backup stops the handoff.
 4. Follow the prompts in XV2INS and check the result there. The library lists downloaded packages, including ones you have never installed. Use XV2INS to manage installed X2M mods. The browser never launches downloaded executables or automatically applies loose files.
 
 Downloads and favorites stay in ModLibrary inside the sibling .XV2Switcher folder. Switching profiles leaves them there. Both Review install and the separate Install .x2m button check installed versions and back up detected saves before opening XV2INS. Make a manual backup before opening XV2INS directly or installing loose files.
+
+### Detect browser downloads
+
+In **The Citadel**, enable **Watch downloads** before downloading. The switcher starts with your Windows Downloads folder. If your browser saves elsewhere, use **Change folder**. The folder choice is saved locally. Monitoring is off by default and stops when you uncheck the box or close the mod browser.
+
+The switcher looks for new X2M, ZIP, 7z and RAR files up to 256 MB directly in the selected folder. It waits for a stable, readable file. Other downloads or files copied into that folder may also appear. Check the filename and source before choosing **Yes, import**. This copies the file into My library and leaves the original in place. **No, skip** leaves it alone. Installation is a separate step. If a download does not appear, use **Import file** after it finishes.
 
 ### Check library compatibility
 
